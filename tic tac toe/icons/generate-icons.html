@@ -1,0 +1,167 @@
+<!-- Save as generate-icons.html and open in browser -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Icon Generator</title>
+    <style>
+        body { 
+            font-family: Arial; 
+            display: flex; 
+            flex-direction: column;
+            align-items: center; 
+            padding: 20px; 
+            background: #111;
+            color: white;
+        }
+        canvas { 
+            margin: 10px; 
+            border: 1px solid #333; 
+        }
+        button { 
+            margin: 5px; 
+            padding: 10px 20px; 
+            background: #7c3aed;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            max-width: 900px;
+        }
+        .icon-item {
+            text-align: center;
+        }
+        .icon-item p {
+            font-size: 12px;
+            margin-top: 5px;
+            color: #aaa;
+        }
+    </style>
+</head>
+<body>
+    <h2>🎮 Tic Tac Toe Icon Generator</h2>
+    <button onclick="downloadAll()">⬇️ Download All Icons</button>
+    <br><br>
+    <div class="grid" id="icons-grid"></div>
+
+    <script>
+        const sizes = [72, 96, 128, 144, 152, 192, 384, 512];
+
+        function generateIcon(size) {
+            const canvas = document.createElement('canvas');
+            canvas.width  = size;
+            canvas.height = size;
+            const ctx = canvas.getContext('2d');
+
+            // Background gradient
+            const gradient = ctx.createLinearGradient(0, 0, size, size);
+            gradient.addColorStop(0, '#0a0a1a');
+            gradient.addColorStop(0.5, '#1a0a2e');
+            gradient.addColorStop(1, '#0a1628');
+            ctx.fillStyle = gradient;
+
+            // Rounded rectangle background
+            const radius = size * 0.2;
+            ctx.beginPath();
+            ctx.moveTo(radius, 0);
+            ctx.lineTo(size - radius, 0);
+            ctx.quadraticCurveTo(size, 0, size, radius);
+            ctx.lineTo(size, size - radius);
+            ctx.quadraticCurveTo(size, size, size - radius, size);
+            ctx.lineTo(radius, size);
+            ctx.quadraticCurveTo(0, size, 0, size - radius);
+            ctx.lineTo(0, radius);
+            ctx.quadraticCurveTo(0, 0, radius, 0);
+            ctx.closePath();
+            ctx.fill();
+
+            const p = size * 0.12;
+            const gridSize = size - p * 2;
+            const cellSize = gridSize / 3;
+
+            // Draw grid lines
+            ctx.strokeStyle = 'rgba(124, 58, 237, 0.6)';
+            ctx.lineWidth = size * 0.03;
+            ctx.lineCap = 'round';
+
+            // Vertical lines
+            for (let i = 1; i < 3; i++) {
+                ctx.beginPath();
+                ctx.moveTo(p + i * cellSize, p + size * 0.05);
+                ctx.lineTo(p + i * cellSize, size - p - size * 0.05);
+                ctx.stroke();
+            }
+
+            // Horizontal lines
+            for (let i = 1; i < 3; i++) {
+                ctx.beginPath();
+                ctx.moveTo(p + size * 0.05, p + i * cellSize);
+                ctx.lineTo(size - p - size * 0.05, p + i * cellSize);
+                ctx.stroke();
+            }
+
+            const fontSize = cellSize * 0.55;
+            ctx.font = `900 ${fontSize}px Arial`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+
+            // Draw X - top left
+            ctx.fillStyle = '#ff2d55';
+            ctx.shadowColor = '#ff2d55';
+            ctx.shadowBlur = size * 0.05;
+            ctx.fillText('X', p + cellSize * 0.5, p + cellSize * 0.5);
+
+            // Draw O - center
+            ctx.fillStyle = '#00d4ff';
+            ctx.shadowColor = '#00d4ff';
+            ctx.fillText('O', p + cellSize * 1.5, p + cellSize * 1.5);
+
+            // Draw X - bottom right
+            ctx.fillStyle = '#ff2d55';
+            ctx.shadowColor = '#ff2d55';
+            ctx.fillText('X', p + cellSize * 2.5, p + cellSize * 2.5);
+
+            ctx.shadowBlur = 0;
+            return canvas;
+        }
+
+        function downloadAll() {
+            sizes.forEach(size => {
+                const canvas = generateIcon(size);
+                const link = document.createElement('a');
+                link.download = `icon-${size}x${size}.png`;
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+            });
+        }
+
+        // Display all icons
+        const grid = document.getElementById('icons-grid');
+        sizes.forEach(size => {
+            const canvas = generateIcon(size);
+            canvas.style.maxWidth = '100px';
+            canvas.style.maxHeight = '100px';
+            const item = document.createElement('div');
+            item.className = 'icon-item';
+            const link = document.createElement('a');
+            link.download = `icon-${size}x${size}.png`;
+            link.href = canvas.toDataURL('image/png');
+            link.onclick = (e) => { e.preventDefault(); 
+                const dl = document.createElement('a');
+                dl.download = `icon-${size}x${size}.png`;
+                dl.href = canvas.toDataURL('image/png');
+                dl.click();
+            };
+            link.appendChild(canvas);
+            item.appendChild(link);
+            item.innerHTML += `<p>${size}×${size}</p>`;
+            grid.appendChild(item);
+        });
+    </script>
+</body>
+</html>

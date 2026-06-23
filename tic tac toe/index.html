@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="TicTacToe">
+    <meta name="application-name" content="TicTacToe">
+    <meta name="theme-color" content="#7c3aed">
+    <meta name="description" content="Ultimate Tic Tac Toe game with themes, sounds, and multiplayer">
+    <meta name="keywords" content="tic tac toe, game, multiplayer, web app">
+    <meta name="author" content="Your Name">
+
+    <!-- Open Graph / Social Media -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Tic Tac Toe - Ultimate Edition">
+    <meta property="og:description" content="Play Tic Tac Toe with themes, sounds, and multiplayer!">
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+
+    <!-- Apple Touch Icons -->
+    <link rel="apple-touch-icon" href="icons/icon-152x152.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="icons/icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="96x96" href="icons/icon-96x96.png">
+    <link rel="apple-touch-icon" sizes="128x128" href="icons/icon-128x128.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="icons/icon-144x144.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="icons/icon-152x152.png">
+    <link rel="apple-touch-icon" sizes="192x192" href="icons/icon-192x192.png">
+    <link rel="apple-touch-icon" sizes="512x512" href="icons/icon-512x512.png">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-96x96.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="icons/icon-72x72.png">
+
+    <title>Tic Tac Toe - Ultimate Edition</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <!-- Install Banner -->
+    <div class="install-banner" id="install-banner">
+        <div class="install-content">
+            <span class="install-icon">🎮</span>
+            <div class="install-text">
+                <strong>Install Tic Tac Toe</strong>
+                <span>Play offline anytime!</span>
+            </div>
+        </div>
+        <div class="install-actions">
+            <button class="install-btn" id="install-btn">Install</button>
+            <button class="install-close" id="install-close">✕</button>
+        </div>
+    </div>
+
+    <!-- Offline Banner -->
+    <div class="offline-banner" id="offline-banner">
+        <i class="fas fa-wifi-slash"></i>
+        You are offline — Game still works!
+    </div>
+
+    <!-- ALL YOUR EXISTING HTML CONTENT GOES HERE -->
+    <!-- (bg-animation, welcome-screen, game-screen, modal - same as before) -->
+
+    <!-- Animated Background Particles -->
+    <div class="bg-animation">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <!-- ========== WELCOME SCREEN ========== -->
+    <div class="screen welcome-screen active" id="welcome-screen">
+        <div class="welcome-container">
+            <div class="logo-container">
+                <div class="logo-icon">
+                    <i class="fas fa-gamepad"></i>
+                </div>
+                <h1 class="welcome-title">Tic Tac Toe</h1>
+                <p class="welcome-subtitle">Ultimate Edition</p>
+            </div>
+
+            <div class="player-setup">
+                <h2 class="setup-title"><i class="fas fa-users"></i> Enter Player Names</h2>
+
+                <div class="input-group">
+                    <div class="input-wrapper x-input">
+                        <div class="input-icon x-icon-bg">X</div>
+                        <div class="input-field-wrapper">
+                            <label for="player1-name">Player 1 (X)</label>
+                            <input type="text" id="player1-name" placeholder="Enter name..." maxlength="15" autocomplete="off">
+                        </div>
+                    </div>
+
+                    <div class="vs-divider">
+                        <span>VS</span>
+                    </div>
+
+                    <div class="input-wrapper o-input">
+                        <div class="input-icon o-icon-bg">O</div>
+                        <div class="input-field-wrapper">
+                            <label for="player2-name">Player 2 (O)</label>
+                            <input type="text" id="player2-name" placeholder="Enter name..." maxlength="15" autocomplete="off">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="theme-selector">
+                    <h3 class="theme-title"><i class="fas fa-palette"></i> Choose Theme</h3>
+                    <div class="theme-options">
+                        <button class="theme-btn active" data-theme="neon" title="Neon">
+                            <span class="theme-preview neon-preview"></span>
+                            <span class="theme-name">Neon</span>
+                        </button>
+                        <button class="theme-btn" data-theme="sunset" title="Sunset">
+                            <span class="theme-preview sunset-preview"></span>
+                            <span class="theme-name">Sunset</span>
+                        </button>
+                        <button class="theme-btn" data-theme="ocean" title="Ocean">
+                            <span class="theme-preview ocean-preview"></span>
+                            <span class="theme-name">Ocean</span>
+                        </button>
+                        <button class="theme-btn" data-theme="forest" title="Forest">
+                            <span class="theme-preview forest-preview"></span>
+                            <span class="theme-name">Forest</span>
+                        </button>
+                        <button class="theme-btn" data-theme="galaxy" title="Galaxy">
+                            <span class="theme-preview galaxy-preview"></span>
+                            <span class="theme-name">Galaxy</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="settings-row">
+                    <div class="toggle-setting">
+                        <span><i class="fas fa-volume-up"></i> Sound Effects</span>
+                        <label class="switch">
+                            <input type="checkbox" id="sound-toggle" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <button class="btn btn-start" id="start-btn">
+                    <i class="fas fa-play"></i> Start Game
+                </button>
+
+                <p class="error-message" id="error-message"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== GAME SCREEN ========== -->
+    <div class="screen game-screen" id="game-screen">
+        <div class="game-container">
+            <div class="game-header">
+                <button class="icon-btn" id="back-btn" title="Back to Menu">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h1 class="game-title">Tic Tac Toe</h1>
+                <button class="icon-btn" id="sound-btn" title="Toggle Sound">
+                    <i class="fas fa-volume-up" id="sound-icon"></i>
+                </button>
+            </div>
+
+            <div class="scoreboard">
+                <div class="score-card x-card" id="score-x">
+                    <div class="player-avatar x-avatar">X</div>
+                    <div class="player-info">
+                        <span class="player-name" id="display-name-x">Player 1</span>
+                        <span class="score-value" id="x-score">0</span>
+                    </div>
+                    <div class="turn-indicator" id="turn-x"></div>
+                </div>
+
+                <div class="score-card draw-card">
+                    <div class="player-avatar draw-avatar">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <div class="player-info">
+                        <span class="player-name">Draws</span>
+                        <span class="score-value" id="draw-score">0</span>
+                    </div>
+                </div>
+
+                <div class="score-card o-card" id="score-o">
+                    <div class="player-avatar o-avatar">O</div>
+                    <div class="player-info">
+                        <span class="player-name" id="display-name-o">Player 2</span>
+                        <span class="score-value" id="o-score">0</span>
+                    </div>
+                    <div class="turn-indicator" id="turn-o"></div>
+                </div>
+            </div>
+
+            <div class="status-bar">
+                <div class="status-message" id="status-message">
+                    <span id="status-text">Player 1's Turn</span>
+                </div>
+                <div class="timer" id="timer">
+                    <i class="fas fa-clock"></i>
+                    <span id="timer-display">00:00</span>
+                </div>
+            </div>
+
+            <div class="board-wrapper">
+                <div class="board" id="board">
+                    <div class="cell" data-index="0"><span class="cell-content"></span></div>
+                    <div class="cell" data-index="1"><span class="cell-content"></span></div>
+                    <div class="cell" data-index="2"><span class="cell-content"></span></div>
+                    <div class="cell" data-index="3"><span class="cell-content"></span></div>
+                    <div class="cell" data-index="4"><span class="cell-content"></span></div>
+                    <div class="cell" data-index="5"><span class="cell-content"></span></div>
+                    <div class="cell" data-index="6"><span class="cell-content"></span></div>
+                    <div class="cell" data-index="7"><span class="cell-content"></span></div>
+                    <div class="cell" data-index="8"><span class="cell-content"></span></div>
+                </div>
+                <div class="win-line" id="win-line"></div>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn btn-action btn-restart" id="restart-btn">
+                    <i class="fas fa-redo-alt"></i> New Round
+                </button>
+                <button class="btn btn-action btn-undo" id="undo-btn" disabled>
+                    <i class="fas fa-undo"></i> Undo
+                </button>
+                <button class="btn btn-action btn-reset" id="reset-btn">
+                    <i class="fas fa-trash-alt"></i> Reset All
+                </button>
+            </div>
+
+            <div class="move-log-container">
+                <h3 class="log-title"><i class="fas fa-history"></i> Move History</h3>
+                <div class="move-log" id="move-log">
+                    <p class="log-empty">No moves yet...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== WIN MODAL ========== -->
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal" id="result-modal">
+            <div class="confetti-container" id="confetti-container"></div>
+            <div class="modal-icon" id="modal-icon">🎉</div>
+            <h2 class="modal-title" id="modal-title">Player Wins!</h2>
+            <p class="modal-subtitle" id="modal-subtitle">Congratulations!</p>
+            <div class="modal-stats">
+                <div class="stat-item">
+                    <span class="stat-label">Total Moves</span>
+                    <span class="stat-value" id="modal-moves">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Game Time</span>
+                    <span class="stat-value" id="modal-time">00:00</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Round</span>
+                    <span class="stat-value" id="modal-round">1</span>
+                </div>
+            </div>
+            <div class="modal-buttons">
+                <button class="btn btn-action btn-restart" id="modal-play-again">
+                    <i class="fas fa-play"></i> Play Again
+                </button>
+                <button class="btn btn-action btn-reset" id="modal-menu">
+                    <i class="fas fa-home"></i> Main Menu
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/game.js"></script>
+
+    <!-- PWA Registration Script -->
+    <script src="js/pwa.js"></script>
+</body>
+</html>
